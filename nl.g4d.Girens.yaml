@@ -69,6 +69,9 @@ modules:
       - -Ddvbin=disabled
       - -Ddvdnav=disabled
       - -Dlibarchive=disabled
+      # FFmpeg is built without it, so mpv would link the one of the SDK, of
+      # another FFmpeg. mpv exits when that one is older at run time.
+      - -Dlibavdevice=disabled
       - -Dshaderc=disabled
       - -Dvulkan=disabled
       # What Girens cannot do without: fail here rather than at run time.
@@ -135,7 +138,7 @@ modules:
     sources:
       - type: git
         url: https://gitlab.gnome.org/tijder/girens
-        commit: ca7c4b39c36db09ae2a841ab8f49e469a3dcbdd8
+        commit: 6f778c0ef88a9970a271865589978e156c2c2e97
       - cargo-sources.json
       # libmpv2 7.0.0 assumes that C's char is signed, which it is not on
       # aarch64; without this it does not compile there.

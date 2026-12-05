@@ -140,9 +140,3 @@ modules:
         url: https://gitlab.gnome.org/tijder/girens
         commit: 99a8fd5b7ec0ca06a92324e8d61f4f90c08a72ea
       - cargo-sources.json
-      # libmpv2 7.0.0 assumes that C's char is signed, which it is not on
-      # aarch64; without this it does not compile there.
-      - type: shell
-        commands:
-          - sed -i 's/\*const i8,/*const std::ffi::c_char,/' cargo/vendor/libmpv2-7.0.0/src/mpv.rs
-          - grep -q 'const std::ffi::c_char,' cargo/vendor/libmpv2-7.0.0/src/mpv.rs

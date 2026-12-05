@@ -50,8 +50,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/FFmpeg/FFmpeg
-        tag: n9.0.2
-        commit: 946fcce07b6dcd0331c8cc609192aeff5e1924f8
+        tag: n9.1
+        commit: 74e4393595cf2b5857f0da925c4e0dd74ea306e5
         x-checker-data:
           type: git
           tag-pattern: ^n([\d.]+)$
@@ -138,11 +138,5 @@ modules:
     sources:
       - type: git
         url: https://gitlab.gnome.org/tijder/girens
-        commit: 6f778c0ef88a9970a271865589978e156c2c2e97
+        commit: 99a8fd5b7ec0ca06a92324e8d61f4f90c08a72ea
       - cargo-sources.json
-      # libmpv2 7.0.0 assumes that C's char is signed, which it is not on
-      # aarch64; without this it does not compile there.
-      - type: shell
-        commands:
-          - sed -i 's/\*const i8,/*const std::ffi::c_char,/' cargo/vendor/libmpv2-7.0.0/src/mpv.rs
-          - grep -q 'const std::ffi::c_char,' cargo/vendor/libmpv2-7.0.0/src/mpv.rs

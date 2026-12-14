@@ -138,5 +138,5 @@ modules:
     sources:
       - type: git
         url: https://gitlab.gnome.org/tijder/girens
-        commit: 99a8fd5b7ec0ca06a92324e8d61f4f90c08a72ea
+        commit: 8eb916ad01d33150d06ccea10881d8da0f01aab6
       - cargo-sources.json

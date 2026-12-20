@@ -41,6 +41,8 @@ modules:
       - --disable-avdevice
       - --disable-encoders
       - --disable-muxers
+      # What mpv wraps surround sound in to pass it on to a receiver.
+      - --enable-muxer=spdif
       - --enable-gnutls
       # The DASH streams of the Plex transcoder.
       - --enable-libxml2
@@ -138,5 +140,5 @@ modules:
     sources:
       - type: git
         url: https://gitlab.gnome.org/tijder/girens
-        commit: 8eb916ad01d33150d06ccea10881d8da0f01aab6
+        commit: cac47f0ebe421e46d3dd005b0ef17599c50c0a92
       - cargo-sources.json

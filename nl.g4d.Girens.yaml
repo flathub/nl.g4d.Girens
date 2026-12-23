@@ -139,6 +139,6 @@ modules:
         CARGO_HOME: /run/build/girens/cargo
     sources:
       - type: git
-        url: https://gitlab.gnome.org/tijder/girens
-        commit: cac47f0ebe421e46d3dd005b0ef17599c50c0a92
+        url: https://github.com/ister-app/girens
+        commit: a77a67121758789ca064df850e78419def8c71f1
       - cargo-sources.json

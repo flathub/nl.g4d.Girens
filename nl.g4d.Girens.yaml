@@ -140,5 +140,5 @@ modules:
     sources:
       - type: git
         url: https://github.com/ister-app/girens
-        commit: a77a67121758789ca064df850e78419def8c71f1
+        commit: ecde344a4ef3e1522acc79d7c72db06970995a80
       - cargo-sources.json
